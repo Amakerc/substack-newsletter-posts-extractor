@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "substack-newsletter-posts-extractor",
+  "title": "Substack Newsletter & Posts Extractor — Full Text & Metrics",
+  "description": "Extract Substack newsletter posts, clean RAG-ready Markdown & plain text, engagement metrics (reactions, comments, restacks, word count), paywall flags, and publication KPIs — zero proxy, zero browser, no broken offset= HTTP 400 errors.",
+  "version": "0.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

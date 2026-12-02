@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Substack Newsletter & Posts Extractor Output",
+  "description": "Publication intelligence summaries (engagement & cadence KPIs) and normalized Substack post records with clean Markdown, plain text, and engagement metrics.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Substack Publications & Posts Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

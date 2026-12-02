@@ -1,0 +1,72 @@
+{
+  "title": "Substack Newsletter & Posts Extractor Input",
+  "description": "Extract Substack newsletter posts, clean Markdown & text for RAG/LLMs, engagement metrics (reactions, comments, restacks, word count), paywall flags, and publication KPIs with zero proxies and zero headless browsers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "publicationUrls": {
+      "title": "Substack Publication URLs",
+      "type": "array",
+      "description": "Substack publication URLs to extract (custom domains or *.substack.com). Non-Substack domains are detected safely and charged $0.",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://www.oneusefulthing.org" },
+        { "url": "https://blog.bytebytego.com" }
+      ],
+      "default": [
+        { "url": "https://www.oneusefulthing.org" },
+        { "url": "https://blog.bytebytego.com" }
+      ]
+    },
+    "maxPostsPerPublication": {
+      "title": "Max Posts per Publication",
+      "type": "integer",
+      "description": "Maximum number of latest posts to extract per publication. Up to 25 fetched in a single fast /api/v1/posts call; >25 discovers older /p/<slug> posts via /sitemap.xml automatically (never uses broken offset= params).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "includeBodyContent": {
+      "title": "Include Clean Markdown & Plain Text Body",
+      "type": "boolean",
+      "description": "Convert post HTML to clean RAG-ready bodyMarkdown and bodyText plus estimatedTokens.",
+      "default": true
+    },
+    "includeRawHtml": {
+      "title": "Include Raw Post HTML",
+      "type": "boolean",
+      "description": "Include raw body_html returned by Substack (increases dataset item size).",
+      "default": false
+    },
+    "freePostsOnly": {
+      "title": "Free (Non-Paywalled) Posts Only",
+      "type": "boolean",
+      "description": "Skip posts marked audience=only_paid when building clean full-text RAG datasets.",
+      "default": false
+    },
+    "keywordFilter": {
+      "title": "Optional Keyword Filter",
+      "type": "string",
+      "description": "Case-insensitive comma-separated keywords to filter posts by title, subtitle, or tags (leave blank for all posts).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Requests",
+      "type": "integer",
+      "description": "Maximum concurrent publication/post HTTP requests.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "timeoutSecs": {
+      "title": "HTTP Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in seconds.",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 45
+    }
+  },
+  "required": ["publicationUrls"]
+}

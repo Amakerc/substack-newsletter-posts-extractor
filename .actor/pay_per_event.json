@@ -1,0 +1,17 @@
+{
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Minimal startup fee per Actor run.",
+    "eventPriceUsd": 0.0001
+  },
+  "publication-analyzed": {
+    "eventTitle": "Substack publication analyzed (Metadata + Engagement & Cadence KPIs)",
+    "eventDescription": "Charged once per verified Substack publication analyzed. Non-Substack or unreachable URLs are NOT charged ($0).",
+    "eventPriceUsd": 0.015
+  },
+  "post-extracted": {
+    "eventTitle": "Substack post extracted (Clean Markdown, Text & Engagement Metrics)",
+    "eventDescription": "Charged per normalized Substack post extracted ($3.00 per 1,000 posts).",
+    "eventPriceUsd": 0.003
+  }
+}

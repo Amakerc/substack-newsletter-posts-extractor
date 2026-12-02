@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+storage/
+apify_storage/
+.env
+*.log

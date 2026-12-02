@@ -1,0 +1,64 @@
+{
+  "actorSpecification": 1,
+  "title": "Substack Newsletter & Posts Dataset",
+  "fields": {
+    "schemaVersion": 1,
+    "type": "object",
+    "properties": {
+      "recordType": { "type": "string", "title": "Record Type" },
+      "isSubstack": { "type": "boolean", "title": "Is Substack" },
+      "publicationDomain": { "type": "string", "title": "Publication Domain" },
+      "publicationName": { "type": ["string", "null"], "title": "Publication Name" },
+      "title": { "type": ["string", "null"], "title": "Title" },
+      "subtitle": { "type": ["string", "null"], "title": "Subtitle" },
+      "postDate": { "type": ["string", "null"], "title": "Post Date" },
+      "audience": { "type": ["string", "null"], "title": "Audience" },
+      "isPaywalled": { "type": ["boolean", "null"], "title": "Is Paywalled" },
+      "wordCount": { "type": ["number", "null"], "title": "Word Count" },
+      "estimatedTokens": { "type": ["number", "null"], "title": "Est. Tokens" },
+      "reactionsCount": { "type": ["number", "null"], "title": "Reactions" },
+      "commentCount": { "type": ["number", "null"], "title": "Comments" },
+      "restacksCount": { "type": ["number", "null"], "title": "Restacks" },
+      "url": { "type": ["string", "null"], "title": "URL" },
+      "authors": { "type": ["array", "null"], "title": "Authors" },
+      "tags": { "type": ["array", "null"], "title": "Tags" },
+      "bodyMarkdown": { "type": ["string", "null"], "title": "Body Markdown" },
+      "bodyText": { "type": ["string", "null"], "title": "Body Text" },
+      "publicationKpis": { "type": ["object", "null"], "title": "Publication KPIs" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Substack Publications & Posts Overview",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "publicationDomain",
+          "title",
+          "postDate",
+          "audience",
+          "wordCount",
+          "reactionsCount",
+          "commentCount",
+          "restacksCount",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": { "label": "Type", "format": "text" },
+          "publicationDomain": { "label": "Publication", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "postDate": { "label": "Date", "format": "date" },
+          "audience": { "label": "Audience", "format": "text" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "reactionsCount": { "label": "Reactions", "format": "number" },
+          "commentCount": { "label": "Comments", "format": "number" },
+          "restacksCount": { "label": "Restacks", "format": "number" },
+          "url": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
